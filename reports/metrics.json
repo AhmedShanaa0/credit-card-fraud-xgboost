@@ -1,0 +1,21 @@
+{
+  "source": "values read from the outputs of notebooks/01_eda_and_modeling.ipynb (original run); overwritten by `fraud-train`",
+  "cv_roc_auc": 0.9452315994931918,
+  "cv_folds": 3,
+  "search_iterations": 10,
+  "seed": 42,
+  "n_train_rows": 699960,
+  "fraud_rate": 0.0167,
+  "best_params": {
+    "clf__colsample_bytree": 0.7779330049204607,
+    "clf__gamma": 4.593612608346885,
+    "clf__learning_rate": 0.04040915598028404,
+    "clf__max_depth": 5,
+    "clf__min_child_weight": 3,
+    "clf__n_estimators": 281,
+    "clf__reg_alpha": 1.5544805405054332,
+    "clf__reg_lambda": 7.540370060270915,
+    "clf__subsample": 0.8229361692135205
+  },
+  "n_fraud_rows": 11689
+}

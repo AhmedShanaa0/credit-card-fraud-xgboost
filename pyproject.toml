@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fraud-xgb"
+version = "0.1.0"
+description = "Credit card fraud detection with XGBoost, a scikit-learn pipeline and Bayesian hyperparameter search"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy",
+    "pandas>=3.0",          # the pipeline uses select_dtypes(include="str"), which needs pandas 3
+    "scikit-learn>=1.5,<1.10",   # scikit-optimize is unmaintained and breaks with scikit-learn 1.10
+    "xgboost",
+    "category-encoders",
+    "scikit-optimize",
+    "joblib",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab", "matplotlib", "seaborn"]
+
+[project.scripts]
+fraud-train = "fraud_xgb.train:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "pre-commit"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fraud_xgb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["*.ipynb"]   # the notebook is kept exactly as written
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
